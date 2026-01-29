@@ -23,4 +23,14 @@ const Database = (function () {
             return instance;
         }
     };
+<<<<<<< Updated upstream
 })();
+=======
+})();
+
+const db1 = Database.getInstance();
+db1.addRecord("User1");
+
+const db2 = Database.getInstance();
+console.log("Database records:", db2.getRecords());
+>>>>>>> Stashed changes
