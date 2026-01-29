@@ -2,7 +2,7 @@ var userManager = {
     users: [],
     addUser: function(name, email) {
         var user = {
-            id: this.users.lemgth + 1,
+            id: this.users.length + 1,
             name: name,
             email: email,
             createdAt: new Date()
@@ -27,7 +27,7 @@ var userManager = {
     }
 };
 
-function createUsermanager() {
+function createUserManager() {
     var users = [];
 
     return {
@@ -38,7 +38,7 @@ function createUsermanager() {
                 email: email
             };
 
-            user.push(user);
+            users.push(user);
             return user;
         },
 
@@ -48,7 +48,7 @@ function createUsermanager() {
     };
 }
 
-var userManager = (function() {
+var UserManager = (function() {
     var instance;
     var users = [];
 
@@ -75,3 +75,16 @@ var userManager = (function() {
         }
     };
 })();
+
+userManager.addUser("Nuray", "nurajberikbaj@gmail.com");
+console.log("All users:", userManager.getAllUsers());
+
+const manager2 = createUserManager();
+manager2.add("Aliya", "aliya@gmail.com");
+console.log("Factory users:", manager2.find(1));
+
+const s1 = UserManager.getInstance();
+s1.addUser("Dias", "dias@gmail.com");
+
+const s2 = UserManager.getInstance();
+console.log("Singleton users:", s2.getUsers());
