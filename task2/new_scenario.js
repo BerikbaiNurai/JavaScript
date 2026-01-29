@@ -28,9 +28,6 @@ const AppSettings = (function() {
             return instance;
         }
     };
-<<<<<<< Updated upstream
-})();
-=======
 })();
 
 const s1 = AppSettings.getInstance();
@@ -38,4 +35,3 @@ s1.setTheme("dark");
 
 const s2 = AppSettings.getInstance();
 console.log("Current theme:", s2.getTheme());
->>>>>>> Stashed changes
