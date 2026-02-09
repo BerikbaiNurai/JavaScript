@@ -1,0 +1,21 @@
+<!-- Global Namespace Pollution -->
+
+Code section: Global variable declarations (lines 21-36, 261-263, 321-329). The code declares a large number of variables ddirectly in the global scope, such as `userName`, `userEmail`, `isLoggedIn`, `dataCache`, `config`, `apiUrl`, and others. Why it is an anti-pattern ? According to Chapet4, global namespace pollution increases the risk of naming collisions and creates hidden dependencies between unrelated parts of the application. Problems caused: difficult to track state changes, high risk or variable name conflicts and functions depend on shared global state. Impact on maintainability and scalability: Maintaining and scaling the application becomes difficult because any change to a global variable may affect multiple unrelated components.
+
+<!-- Modifying Object.prototype -->
+Code section: `Object.prototype.formatCurrency` and `Object.prototype.logInfo` (lines 41-47). The code extends `Object.prototype` with custom methods. Why it is an anti-pattern ? Chapter 4 explicitly warns against modifying `Object.prototype` because it affects all objects in the application and may break third-party libraries or built-in behavior. Problem caused: Unexpected behavior across all objects and conflicts with future JavaScript features or libraries. Impact on maintainability and scalability: Debugging becomes extremely difficult, and the application becomes fragile and unsafe to extend.
+
+<!-- Code Duplication -->
+Code sections: `validateEmail`, `validatedUserEmail`, `checkEmailFormat` (lines 51-91) and formatting functions `formatPrice`, `formatAmount`, `formatMoney`, `formatCurrency` (lines 201-214). The same validation and formatting logic is repeated in multiple functions. Why it is an anti-pattern ? Chapter 4 describes code duplication as a major contributor to technical debt. Problems caused: Multiple sources of truth and bug fixes must be applied in several places. Impact on maintainability and scalability: As the application grows, duplicated logic leads to inconsistencies and increased maintenance cost.
+
+<!-- Tight Coupling Between Functions -->
+Code section: `setuserName`, `setUserEmail`, `updateDisplay`, `saveToCache` (lines 95-131). Functions directly access and modify global variables and call other global functions. Why it is an anti-pattern ? Tight coupling violates the principle of separation of concerns and reduces modularity (ch.4). Problems caused: Functions cannot be reused independently and changes in one function require changes in others. Impact on maintainability and scalability: The code becomes rigid and difficult to refactor or test in isolation.
+
+<!-- Passing Strings to setTimeout / setInterval (Implicit eval) -->
+Code section: `startTimer`, `updateTimer`, `checkStatus`, `refreshData`, `initializeApp` (lines 135-155, 405-414). Strings are passed to `setTimerout` and `setInterval` instead of function references. Why it is an anti-pattern ? Chapter 4 explains that this causes implicit `eval()` execution, which is unsafe and slow. Problem caused: Security risks and performance degradation. Impact on maintainability and scalability: The code is harder to debug and optimize, especially in large-scale applications.
+
+<!-- Inappropriate Use of document.write -->
+Code section: `renderPage` function (lines 261-271). The function uses `document.write()` for DOM mainpulation. Why it is an caused: Chapter 4 states that `document.write()` can overwrite the entire document if executed after page load. Problem caused: Risk of breaking the UI and poor separation of logic and presentation. Impact on maintainability and scalability: Modern applications cannot safely scale using `document..write()`.
+
+<!-- Scattered Configuration Management -->
+Code section: API and configuration variables (lines 321-329). Configuration values such as API URL, timeout, tax rate, and shipping cost are scattered throughout the global scope. Why it is an anti-pattern ? Configuration should be centralized to avoid inconsistencies (Ch.4). Problem caused: Difficult to update configuration and risk of inconsistent values. Impact on maintainability and scalability: Scaling the application across environments becomes error-prone.

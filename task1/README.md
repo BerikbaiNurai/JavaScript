@@ -1,0 +1,3 @@
+Lab_04:
+
+Task1: This task analyzed a legacy JacaScript codebase contining intentional anti-patterns demonstrated in Appendix A. The analysis identified major JavaScript anti-patterns described in Chapter 4 of Osmani (2023), including global namespace pollution, tight coupling, code duplication, and unsafe use of setTimeout with strings. The findings demonstrate how these anti-patterns negatively affect maintainability, scalability and team collabration, and justify the use of Module Pattern (Ch.7) and Namespace Pattern (Ch.11) as refactoing solutions.
