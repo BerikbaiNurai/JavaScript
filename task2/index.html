@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset="utf-8">
+        <title>Lab 5.2</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+            }
+
+            #lazySection {
+                padding: 40px;
+                background-color: #f2f2f2;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h1>Modular Architecture</h1>
+
+        <button id = "loadFeatureBtn">Load Advanced Feature</button>
+
+        <div style="height: 1000px;"></div>
+
+        <div id = "lazySection">
+            Scroll to load lazy module
+        </div>
+
+        <script type = "module" src = "./modules/app.mjs"></script>
+    </body>
+</html>
