@@ -1,0 +1,1 @@
+Method: Read Chapter 6. Identified the main problem in the each snippet. Decided if it is about creation, structure or communication. Cheked the GoF table. Confirmed with Chapter 7 descriptions.
