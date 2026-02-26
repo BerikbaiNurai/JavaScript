@@ -1,0 +1,1 @@
+Identified the core problem type (creation, composition, communication). Mapped it to Ch.6 family definitions. Confirmed pattern behavior in Ch.7. Selected best match and justified choice. Implemented two patterns with full ES6 classes and console demos.
