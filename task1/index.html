@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Aggregator</title>
+</head>
+
+<body>
+    <h2>News Aggregator Demo</h2>
+    <p>Open console to see notifications</p>
+
+    <script type="module">
+
+        import { NewsPublisher } from "./publisher/NewsPublisher.js";
+        import { EmailNotifier } from "./subscribers/EmailNotifier.js";
+        import { PushNotifier } from "./subscribers/PushNotifier.js";
+        import { DashboardWidget } from "./subscribers/DashboardWidget.js";
+
+        const publisher = new NewsPublisher("Global News");
+
+        const email = new EmailNotifier("nuray@mail.com");
+        email.subscribe(["sports", "tech"]);
+
+        const push = new PushNotifier("iPhone");
+        push.subscribe(["tech"]);
+
+        const dashboard = new DashboardWidget("Main Dashboard");
+        dashboard.subscribeAll();
+
+        setTimeout(() => {
+
+        publisher.publishArticle(
+            "sports",
+            "Championship Final",
+            "Team wins big"
+        );
+
+        }, 1000);
+
+        setTimeout(() => {
+
+        publisher.publishArticle(
+            "tech",
+            "New AI Released",
+            "Major innovation",
+            "urgent"
+        );
+
+        }, 2000);
+
+        setTimeout(() => {
+
+        email.unsubscribe();
+        console.log("Email notifications stopped");
+
+        }, 4000);
+
+    </script>
+
+</body>
+</html>
