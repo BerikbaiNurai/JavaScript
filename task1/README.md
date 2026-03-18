@@ -1,0 +1,3 @@
+Lab 8.1: Flyweight Pattern
+
+This lab demonstrates the Flyweight pattern and compares memory usage between flyweight and non-flyweight implementations. In a non-flyweight approach, every tree stires all its data seperately, which increases memory consumptiob when thousands of objects are created. Using the flyweight pattern, shared properties such as tree type and colors are stored once and reused, while only position and transformation data remain unique. This significantly reduces memory usage and improves performance when rendering 10000 trees. The Flyweight pattern should be used when many similar objects share common data memory optimization is important.

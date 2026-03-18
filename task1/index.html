@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flyweight Forest</title>
+</head>
+<body>
+    <h2>Flyweight Forest Demo</h2>
+
+    <canvas id="forest" width="1500" height="2000"></canvas>
+
+    <script type="module">
+        import { ForestRenderer } from "./forest/ForestRenderer.js";
+
+        const forest = new ForestRenderer("forest");
+        forest.generateForest(10000);
+        
+        const stats = forest.render();
+
+        console.log("Stats:", stats);
+    </script>
+</body>
+</html>
