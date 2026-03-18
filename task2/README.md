@@ -1,0 +1,3 @@
+Lab 8.2: Event Delegation Pattern 
+
+Event delegation is a technique based on event bubbling, where an event starts from a child element and moves up to its parent element. Instead of adding many event listeners to each item, we add one listener to the parent container. This improves performance and reduces memory usage because fewer listeners are created. Event delegation is useful when we work with many elements or dynamic content that can be added later. It makes the code simpler, faster, and easier to maintain.
