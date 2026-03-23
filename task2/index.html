@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Demo</title>
+</head>
+<body>
+    <h2>Smart Home Demo</h2>
+    <p>Open Console</p>
+
+    <script type="module">
+        import { Light } from "./devices/Light.js";
+        import { Thermostat } from "./devices/Thermostat.js";
+        import { SecuritySystem } from "./devices/SecuritySystem.js";
+        import { HomeMediator } from "./mediator/HomeMediator.js";
+
+        import {
+            TurnOnLightCommand,
+            SetBrightnessCommand
+        } from "./commands/LightCommands.js";
+
+        import { CommandManager } from "./commands/CommandManager.js";
+        
+        const mediator = new HomeMediator();
+
+        const light = new Light("Living Light", "living");
+        const thermo = new Thermostat("Main Thermostat");
+        const security = new SecuritySystem("home Security");
+
+        mediator.registerDevice(light);
+        mediator.registerDevice(thermo);
+        mediator.registerDevice(security);
+
+        mediator.addRule(
+            (device, state) => device.type === "security" && state.armed,
+            () => light.turnOn()
+        );
+
+        const manager = new CommandManager();
+
+        manager.execute(new TurnOnLightCommand(light));
+        manager.execute(new SetBrightnessCommand(light, 40));
+
+        setTimeout(() => manager.undo(), 2000);
+        setTimeout(() => manager.redo(), 4000);
+    </script>
+</body>
+</html>
