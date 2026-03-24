@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MVVM Form</title>
+</head>
+
+<body>
+
+    <div id="app"></div>
+
+    <script type="module">
+
+        import { UserProfileViewModel }
+            from './mvvm/viewmodel/UserProfileViewModel.js';
+
+        import { UserProfileForm }
+            from './mvvm/view/UserProfileForm.js';
+
+
+        const vm = new UserProfileViewModel();
+        const form = new UserProfileForm('app', vm);
+
+        vm.$watch('firstName', () => form.render());
+        vm.$watch('lastName', () => form.render());
+        vm.$watch('email', () => form.render());
+        vm.$watch('errors', () => form.render());
+
+        form.render();
+
+    </script>
+
+</body>
+
+</html>

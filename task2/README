@@ -1,0 +1,17 @@
+Lab 10.2 - MVVM Implementation with Two-Way Data Binding 
+
+Overview: Form app using MVVM with two-way data binding.
+
+Structure:
+    View: UI
+    ViewModel: logic + validation + reactive data
+
+Flow: User Input - ViewModel - View updates automatically
+
+Features: Two-way binding. Validation. Computed property(fullName)
+
+MVC & MVVM:
+    MVC: Controller
+    MVVM: ViewModel + auto binding
+
+Benefits: Less DOM work. Automatic updates. Cleaner code.
