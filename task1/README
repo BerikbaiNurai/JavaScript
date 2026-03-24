@@ -1,0 +1,14 @@
+Lab 10.1 - Vanilla MVC Todo Application
+
+Overview: Simple Todo app using MVC pattern (Model-View-Controller).
+
+Structure:
+    Model: manages data + CRUD + notifies View
+    View: renders UI + handles user input
+    Controller: connects Model and View
+
+Flow: User - View - Controller - Model - View updates
+
+Features: Add/delete/toggle todos. Auto UI update (Observer pattern)
+
+Benefits: Separation of concerns. Easy to maintain and scale.
