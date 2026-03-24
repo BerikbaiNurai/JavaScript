@@ -1,5 +1,3 @@
-// mvc/model/TodoModel.js
-
 export class TodoModel {
 
     constructor() {
@@ -7,7 +5,6 @@ export class TodoModel {
         this.observers = [];
     }
 
-    // subscribe view
     subscribe(observer) {
         this.observers.push(observer);
     }
@@ -23,7 +20,6 @@ export class TodoModel {
         );
     }
 
-    // ADD TODO
     addTodo(text) {
         const todo = {
             id: Date.now(),
@@ -36,7 +32,6 @@ export class TodoModel {
         this.notify();
     }
 
-    // TOGGLE
     toggleTodo(id) {
         const todo = this.todos.find(t => t.id === id);
         if (todo) {
@@ -45,14 +40,12 @@ export class TodoModel {
         }
     }
 
-    // DELETE
     deleteTodo(id) {
         this.todos =
             this.todos.filter(t => t.id !== id);
         this.notify();
     }
 
-    // EDIT
     updateTodo(id, text) {
         const todo = this.todos.find(t => t.id === id);
         if (todo) {

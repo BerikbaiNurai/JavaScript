@@ -1,5 +1,3 @@
-// mvc/view/TodoView.js
-
 export class TodoView {
 
     constructor(containerId) {
@@ -41,7 +39,6 @@ export class TodoView {
 
     attachEvents() {
 
-        // ADD
         const form =
             this.container.querySelector('#addForm');
 
@@ -57,7 +54,6 @@ export class TodoView {
             input.value = '';
         });
 
-        // EVENT DELEGATION
         this.container.addEventListener('click', e => {
 
             const li = e.target.closest('li');
