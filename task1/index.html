@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Lab 11.1 Demo</title>
+</head>
+<body>
+
+<h2>Lab 11.1 Demo</h2>
+<button id="load">Load Users</button>
+
+<script type="module">
+import PromiseHttpClient from "./async/PromiseHttpClient.js";
+import { withRetry } from "./async/retry.js";
+import { AsyncQueue } from "./async/AsyncQueue.js";
+
+const client = new PromiseHttpClient(
+  "https://jsonplaceholder.typicode.com"
+);
+
+document.getElementById("load").onclick = async () => {
+  try {
+    const users = await withRetry(() =>
+      client.get("/users")
+    );
+
+    console.log("Users:", users);
+
+    alert("Users loaded! Check console.");
+
+    const queue = new AsyncQueue(2);
+
+    for (let i = 1; i <= 5; i++) {
+      queue.add(async () => {
+        await new Promise(r => setTimeout(r, 1000));
+        console.log("Task finished:", i);
+      });
+    }
+
+  } catch (error) {
+    console.error(error);
+  }
+};
+</script>
+
+</body>
+</html>

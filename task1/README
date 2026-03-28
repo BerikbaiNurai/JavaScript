@@ -1,0 +1,23 @@
+Lab11.1: Promise Patterns and Retry Logic 
+
+Promise HTTP Client:
+    Wrapper around fetch API with:
+        async/await
+        automatic JSON parsing
+        custom HttpError handling
+
+Retry with Exponential Backoff:
+    Automatically retries failed request:
+        configurable attempts
+        increasing delay
+        timeout support
+
+Async Queue:
+    Controlled concurrency execution:
+        limits simultaneous tasks
+        tracks success and failures
+
+When to Use:
+    Retry - unstable networks
+    Queue - API rate limits
+    Promise client - reusable API layer
