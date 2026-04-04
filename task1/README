@@ -1,0 +1,11 @@
+Lab 12.1 - Module Systems and Namespace Injection 
+
+Implemented Modules
+
+AMD: Uses define(). Asynchronous loading. Used in browser (RequireJS)
+
+CommonJS: Uses require() and module.exports. Synchronous loading. Used in Node.js
+
+UMD: Works in both browser and Node.js. Detects environment automatically
+
+Namespace Injection: Used to create nested structures like. MyLib.utils.array. MyLib.dom.element

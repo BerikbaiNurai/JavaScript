@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab12.1</title>
+</head>
+<body>
+    
+</body>
+</html>
+
+<h1>MyLib Demo</h1>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.13.6/underscore-min.js"></script>
+<script src="modules/umd/MyLib.js"></script>
+
+<script>
+    console.log("UMD Loaded:", MyLib);
+
+    console.log("Unique:", MyLib.utils.array.unique([1,1,2,3]));
+    console.log("Capitalize:", MyLib.utils.string.capitalize("hello"));
+
+    const emitter = new MyLib.events.EventEmitter();
+    emitter.on("test", data => console.log("Event:", data));
+    emitter.emit("test", "Hello UMD!");
+</script>
+
+</body>
+</html>
