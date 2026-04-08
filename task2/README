@@ -1,0 +1,7 @@
+# Lab 12.2 – Nested Namespacing and Library Development
+
+## Features
+Nested namespaces, Namespace injection, Utility functions, Plugin system
+
+## Plugins
+Storage (localStorage), Validation, Router
