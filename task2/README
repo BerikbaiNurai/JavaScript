@@ -1,0 +1,10 @@
+Lab11.2:  Async/Await Patterns and Data Pipeline
+
+Implemented:
+    Parallel Fetching: Promise.all, Promise.allSetled, Fallback strategy
+
+    Async Pipeline: Middleware Pipeline, parallel & sequential mapping, async reduce, batching
+
+    Cancellation: AbortCoontroller, reduce Cancellation
+
+    Use Cases: API aggregation, data processing Pipeline, cancel long requests.
