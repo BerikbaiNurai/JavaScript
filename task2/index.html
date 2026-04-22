@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islands Architecture E-Commerce</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #fafafa;
+        }
+        
+        h1 {
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .ocean-text {
+            color: #555;
+            line-height: 1.6;
+            margin: 1rem 0;
+            padding: 0.5rem 0;
+        }
+        
+        .island {
+            border: 1px solid #ddd;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .island-title {
+            font-size: 0.75rem;
+            color: #48bb78;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin: 0.5rem 0;
+        }
+        
+        .counter-demo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .count-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.1s;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            background: #5a67d8;
+        }
+        
+        .btn-danger {
+            background: #f56565;
+        }
+        
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .color-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-btn.selected {
+            border-color: #1a1a2e;
+            box-shadow: 0 0 0 2px white, 0 0 0 4px #1a1a2e;
+        }
+        
+        .selected-color {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: #666;
+        }
+        
+        .review-list {
+            margin: 1rem 0;
+        }
+        
+        .review-item {
+            background: #f7f7f7;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .review-author {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .review-text {
+            color: #666;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .review-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .review-input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            opacity: 1;
+        }
+        
+        hr {
+            margin: 2rem 0;
+            border: none;
+            border-top: 1px solid #eee;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #48bb78;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            margin-left: 0.5rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>Premium Mechanical Keyboard</h1>
+    
+    <p class="ocean-text">
+        This paragraph is served statically. No JavaScript is required to read this beautiful 
+        product description. The architecture ensures that only highly interactive widgets are loaded.
+        100% mechanical switches, RGB backlighting, and premium build quality.
+    </p>
+    
+    <div class="product-image"> Keyboard
+    </div>
+    
+    <p class="ocean-text">
+        Features hot-swappable switches, double-shot PBT keycaps, and programmable macros. 
+        Compatible with Windows, Mac, and Linux. Includes USB-C cable and keycap puller.
+    </p>
+    
+    <div class="island" data-island-type="counter">
+        <div class="island-title">Interactive Island: Cart Counter</div>
+        <div class="price">$129.99</div>
+        <div class="counter-demo">
+            <button class="btn btn-decrease">−</button>
+            <span class="count-display">0</span>
+            <button class="btn btn-increase">+</button>
+        </div>
+        <p style="margin-top: 0.5rem; font-size: 0.875rem; color: #666;">
+            Units in cart: <span class="cart-total">0</span>
+        </p>
+    </div>
+    
+    <p class="ocean-text">
+        Free shipping on orders over $50. 2-year warranty included. Returns accepted within 30 days.
+        More static text explaining delivery constraints and warranty policies. Completely dead HTML.
+    </p>
+    
+    <div class="island" data-island-type="color-picker">
+        <div class="island-title">Interactive Island: Color Picker</div>
+        <p>Choose your keyboard color:</p>
+        <div class="color-options">
+            <div class="color-btn" data-color="Black" style="background: #1a1a2e;"></div>
+            <div class="color-btn" data-color="White" style="background: #f5f5f5; border: 1px solid #ddd;"></div>
+            <div class="color-btn" data-color="Gray" style="background: #718096;"></div>
+            <div class="color-btn" data-color="Blue" style="background: #3182ce;"></div>
+            <div class="color-btn" data-color="Red" style="background: #e53e3e;"></div>
+        </div>
+        <div class="selected-color">Selected: <span class="selected-color-value">None</span></div>
+    </div>
+    
+    <p class="ocean-text">
+        Check out our other products: mice, desk mats, and wrist rests. Subscribe to our newsletter
+        for exclusive deals. This text remains static and requires no JavaScript interaction.
+    </p>
+
+    <div class="island" data-island-type="reviews">
+        <div class="island-title">Interactive Island: Customer Reviews</div>
+        <div class="review-list">
+            <div class="review-item">
+                <div class="review-author">Aliya</div>
+                <div class="review-text">Amazing keyboard! Best purchase this year.</div>
+            </div>
+            <div class="review-item">
+                <div class="review-author">Nuray</div>
+                <div class="review-text">Great build quality, love the RGB.</div>
+            </div>
+        </div>
+        <div class="review-form">
+            <input type="text" class="review-input" placeholder="Write a review...">
+            <button class="btn btn-add-review">Post</button>
+        </div>
+    </div>
+    
+    <hr>
+    
+    <footer>
+        Static footer - no JavaScript needed. 2026 Mechanical Keyboard Store
+    </footer>
+    
+    <div id="toast" class="toast"></div>
+    
+    <script src="islands-engine.js"></script>
+</body>
+</html>
